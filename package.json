@@ -1,0 +1,62 @@
+{
+  "name": "dotdrive",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "publish:summit": "playground deploy --env paseo-next --no-build --buildDir dist --domain playground-template --signer dev --suri \"$MNEMONIC\" --no-contracts --playground --moddable --tag utility",
+    "test": "vitest run",
+    "build:e2e": "VITE_PRODUCT_ACCOUNT_ID=dotdrive-dev.paseo npm run build",
+    "e2e": "npm run build:e2e && npx vite preview --port 4174 --strictPort & sleep 2 && npx playwright test; kill %1 2>/dev/null"
+  },
+  "dependencies": {
+    "@parity/product-sdk-address": "^0.3.1",
+    "@parity/product-sdk-chain-client": "0.13.12",
+    "@parity/product-sdk-cloud-storage": "0.13.12",
+    "@parity/product-sdk-crypto": "^0.1.1",
+    "@parity/product-sdk-descriptors": "^0.14.0",
+    "@parity/product-sdk-host": "0.36.0",
+    "@parity/product-sdk-keys": "0.5.12",
+    "@parity/product-sdk-local-storage": "0.3.28",
+    "@parity/product-sdk-logger": "^0.1.2",
+    "@parity/product-sdk-signer": "0.17.12",
+    "@parity/product-sdk-statement-store": "0.7.12",
+    "@parity/product-sdk-tx": "0.5.12",
+    "@parity/product-sdk-utils": "^0.2.1",
+    "polkadot-api": "^3.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "_comment_local_storage": "Lockstep set for @parity/product-sdk-host@0.36.0 (truapi ^0.33.0, matching the Nov-26 nightly hosts that speak truapi 0.33). All @parity capability packages pin one exact host version each; bump them together. Verified Dec 2026: host-0.34/truapi-0.31 pins hung against a truapi-0.33 nightly host.",
+  "_comment_overrides": "@polkadot-api/json-rpc-provider override is a workaround for an upstream packaging bug (mirrors what product-sdk's monorepo does). The Host API is @parity/truapi, pulled in transitively via product-sdk-host; app code imports the host types/helpers from @parity/product-sdk-host, which re-exports them from @parity/truapi. product-sdk-host@0.34 pins truapi ^0.31 (codec 3), so the host container must speak truapi 0.31 as well (if connect hangs on 'Polkadot host is not ready', check the host build's truapi version before pinning packages back). ws pinned ^8.21.0 to clear GHSA-96hv-2xvq-fx4p (DoS) in transitive smoldot/@polkadot deps; drop once upstream ranges move past it. Both overrides are duplicated under `pnpm.overrides` because pnpm ignores npm's top-level `overrides` — without the copy, `pnpm install` resolves ws@8.20.0 and the CVE stays open for forks that use pnpm.",
+  "overrides": {
+    "@polkadot-api/json-rpc-provider": "^0.2.0",
+    "ws": "^8.21.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@polkadot-api/json-rpc-provider": "^0.2.0",
+      "ws": "^8.21.0"
+    }
+  },
+  "devDependencies": {
+    "@parity/truapi-host": "^0.33.0",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.16",
+    "vitest": "^5.1.2"
+  }
+}
